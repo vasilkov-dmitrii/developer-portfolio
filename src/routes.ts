@@ -10,3 +10,7 @@ export enum Routes {
     'TG_CHAT_BOT' = 'tg_chat_bot',
     'EVENT_RUTA' = 'event-ruta',
 }
+
+export const SOLUTIONS_ROUTE = 'solutions'
+
+export const solutionPath = (slug: string) => `/${SOLUTIONS_ROUTE}/${slug}`

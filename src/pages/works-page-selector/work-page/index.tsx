@@ -4,7 +4,8 @@ import './work-page.scss'
 import { Slider } from '../../../components/slider'
 import { PhoneGallery } from '../../../components/gallery'
 import { worksConfig } from '../../../data/projects'
-import { Routes } from '../../../routes'
+import { solutions } from '../../../data/solutions'
+import { Routes, solutionPath } from '../../../routes'
 import { IWorkPage } from '../index'
 
 const caseStudies = worksConfig.filter((item) => item.linkTo)
@@ -32,6 +33,9 @@ export const WorkPage: React.FC<IWorkPage> = ({
         caseStudies.length > 1
             ? caseStudies[(index + 1) % caseStudies.length]
             : undefined
+    const solution = solutions.find(
+        (item) => item.relatedProject && item.relatedProject === id
+    )
 
     return (
         <main id="content" className="case">
@@ -94,6 +98,15 @@ export const WorkPage: React.FC<IWorkPage> = ({
                                 <li key={item}>{item}</li>
                             ))}
                         </ul>
+                        {solution && (
+                            <Link
+                                to={solutionPath(solution.slug)}
+                                className="case_solution"
+                            >
+                                <span>Solution story</span>
+                                {solution.title} →
+                            </Link>
+                        )}
                     </section>
 
                     <section className="case_section">

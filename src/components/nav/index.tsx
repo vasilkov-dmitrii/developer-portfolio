@@ -5,6 +5,7 @@ import { scrollToSection } from '../../utils/scroll'
 
 const links = [
     { id: 'works', label: 'Projects' },
+    { id: 'solutions', label: 'Solutions' },
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },
     { id: 'contact', label: 'Contact' },

@@ -1,0 +1,250 @@
+@use "../../../styles/default" as *;
+
+.sol_list {
+  display: grid;
+  gap: var(--_space-xl);
+}
+
+.sol_card {
+  @include card;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_space-md);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  transition:
+    transform var(--_duration-base) var(--_ease-out),
+    border-color var(--_duration-base) ease,
+    box-shadow var(--_duration-base) var(--_ease-out);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(34, 211, 238, 0.45);
+    box-shadow: 0 20px 44px var(--_colors-shadow-lg);
+  }
+}
+
+.sol_card_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_space-lg) var(--_space-xl);
+}
+
+.sol_card_heading {
+  display: grid;
+  gap: var(--_space-md);
+}
+
+.sol_card_meta {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: var(--_font-xs);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--_colors-accent);
+}
+
+.sol_card_title {
+  max-width: 34ch;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  line-height: 1.3;
+  color: var(--_colors-text);
+}
+
+/* A three-box preview of the schema shown in full on the solution page */
+.sol_card_flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.sol_card_arrow {
+  flex: none;
+  color: var(--_colors-text-muted);
+}
+
+.sol_card_node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--_colors-border-strong);
+  border-radius: var(--_radius-md);
+  background: var(--_colors-surface-glass);
+  white-space: nowrap;
+
+  strong {
+    font-family: "Raleway-Bold", sans-serif;
+    font-size: var(--_font-sm);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--_colors-text);
+  }
+
+  span {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--_colors-text-muted);
+  }
+}
+
+.sol_card_node_visible {
+  border-color: rgba(34, 211, 238, 0.55);
+
+  span {
+    color: #67e8f9;
+  }
+}
+
+.sol_card_node_hidden {
+  border-style: dashed;
+  border-color: rgba(167, 139, 250, 0.7);
+  background: rgba(124, 58, 237, 0.09);
+
+  span {
+    color: #c4b5fd;
+  }
+}
+
+/* Stretches the title link over the whole card */
+.sol_card_link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sol_card_link:focus-visible {
+  outline: none;
+}
+
+.sol_card:has(.sol_card_link:focus-visible) {
+  outline: 2px solid var(--_colors-accent);
+  outline-offset: 3px;
+}
+
+.sol_card_steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--_space-lg);
+  margin-top: var(--_space-sm);
+}
+
+.sol_card_step {
+  padding-top: 12px;
+  border-top: 2px solid var(--step-color);
+
+  dt {
+    font-family: "Raleway-Bold", sans-serif;
+    font-size: var(--_font-xs);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--step-color);
+  }
+
+  dd {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+}
+
+.sol_card_step_problem {
+  --step-color: #fb7185;
+}
+
+.sol_card_step_solution {
+  --step-color: #a78bfa;
+}
+
+.sol_card_step_result {
+  --step-color: #34d399;
+
+  dd {
+    font-family: "Raleway-Medium", sans-serif;
+    color: var(--_colors-text);
+  }
+}
+
+.sol_card_foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--_space-md);
+  margin-top: var(--_space-sm);
+}
+
+.sol_card_stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sol_card_action {
+  margin-left: auto;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: var(--_font-sm);
+  color: var(--_colors-accent);
+}
+
+@media (max-width: 760px) {
+  .sol_card_steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--_space-md);
+  }
+}
+
+/* On a phone the three boxes share one row equally: smaller type, and names may wrap */
+@media (max-width: 560px) {
+  .sol_card_flow {
+    width: 100%;
+    align-items: stretch;
+    gap: 4px;
+
+    li {
+      flex: 1 1 0;
+      min-width: 0;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    /* these items also hold an arrow, so they get its width on top */
+    li + li {
+      flex-basis: 16px;
+    }
+  }
+
+  .sol_card_arrow {
+    align-self: center;
+    width: 12px;
+    height: 6px;
+  }
+
+  .sol_card_node {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 6px 7px;
+    white-space: normal;
+
+    strong {
+      font-size: var(--_font-xs);
+    }
+
+    span {
+      font-size: 10px;
+    }
+  }
+}

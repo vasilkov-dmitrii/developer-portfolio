@@ -1,0 +1,324 @@
+$mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$out: #22d3ee;
+$back: #a78bfa;
+
+.flow {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--_colors-border);
+  border-radius: var(--_radius-lg);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(124, 58, 237, 0.1), transparent 70%),
+    #0a0e16;
+}
+
+.flow_title {
+  margin-bottom: var(--_space-lg);
+  font-family: $mono;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--_colors-text-muted);
+}
+
+.flow_track {
+  display: flex;
+  align-items: stretch;
+}
+
+.flow_node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(0.875rem, 1.6vw, 1.5rem);
+  border: 1px solid var(--_colors-border-strong);
+  border-radius: var(--_radius-md);
+  background: var(--_colors-surface);
+}
+
+.flow_node_visible {
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.06);
+}
+
+.flow_node_hidden {
+  border-style: dashed;
+  border-color: rgba(167, 139, 250, 0.75);
+  background: rgba(124, 58, 237, 0.09);
+}
+
+.flow_node_note {
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: var(--_font-xs);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--_colors-text-muted);
+}
+
+.flow_node_title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: var(--_font-lg);
+  line-height: 1.3;
+  color: var(--_colors-text);
+}
+
+.flow_tag {
+  padding: 2px 10px;
+  border: 1px solid var(--_colors-border);
+  border-radius: var(--_radius-full);
+  background: var(--_colors-surface-glass);
+  font-family: $mono;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #cbd5e1;
+  white-space: nowrap;
+
+  .flow_node_visible & {
+    border-color: transparent;
+    background: var(--_colors-accent-soft);
+    color: #67e8f9;
+  }
+
+  .flow_node_hidden & {
+    border-color: transparent;
+    background: var(--_colors-primary-soft);
+    color: #c4b5fd;
+  }
+}
+
+.flow_node_items {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--_space-sm);
+
+  li {
+    padding: 8px 12px;
+    border: 1px solid var(--_colors-border);
+    border-radius: var(--_radius-sm);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: var(--_font-sm);
+    line-height: 1.4;
+    color: #cbd5e1;
+  }
+}
+
+.flow_link {
+  flex: 0 0 clamp(150px, 16%, 176px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 6px;
+}
+
+/* An arrow: ::before is the line, ::after is the head */
+.flow_hop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: "Raleway-Medium", sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #cbd5e1;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+  }
+
+  &::before {
+    height: 2px;
+    border-radius: 2px;
+    background: var(--flow-line);
+  }
+
+  &::after {
+    width: 9px;
+    height: 9px;
+    border-top: 2px solid var(--flow-line);
+    border-right: 2px solid var(--flow-line);
+  }
+
+  .flow_num {
+    background: var(--flow-line);
+  }
+}
+
+.flow_hop_forward {
+  --flow-line: #{$out};
+  padding-bottom: 14px;
+
+  &::before {
+    left: 0;
+    right: 2px;
+    bottom: 4px;
+  }
+
+  &::after {
+    right: 2px;
+    bottom: 0.5px;
+    transform: rotate(45deg);
+  }
+}
+
+.flow_hop_back {
+  --flow-line: #{$back};
+  padding-top: 14px;
+
+  &::before {
+    left: 2px;
+    right: 0;
+    top: 4px;
+  }
+
+  &::after {
+    left: 2px;
+    top: 0.5px;
+    transform: rotate(-135deg);
+  }
+}
+
+.flow_via {
+  align-self: center;
+  padding: 3px 10px;
+  border: 1px solid var(--_colors-border-strong);
+  border-radius: var(--_radius-full);
+  background: var(--_colors-bg);
+  font-family: $mono;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--_colors-text);
+  white-space: nowrap;
+}
+
+.flow_num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--_colors-text);
+  font-family: $mono;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--_colors-text-contrast);
+}
+
+.flow_legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--_space-md) var(--_space-lg);
+  margin: var(--_space-xl) 0 0;
+  padding: var(--_space-lg) 0 0;
+  border-top: 1px solid var(--_colors-border);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: var(--_font-sm);
+    line-height: 1.55;
+    color: #cbd5e1;
+  }
+}
+
+.flow_step_forward .flow_num {
+  background: $out;
+}
+
+.flow_step_back .flow_num {
+  background: $back;
+}
+
+/* Below this width the chain runs top to bottom: arrows go down the left edge
+   and back up the right edge, with the labels between them */
+@media (max-width: 1000px) {
+  .flow_track {
+    flex-direction: column;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .flow_link {
+    position: relative;
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: 8px 12px;
+    min-height: 104px;
+    padding: 8px 34px;
+  }
+
+  .flow_via {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  /* static, so the arrow is positioned against the whole link, not the label */
+  .flow_hop {
+    position: static;
+    grid-row: 2;
+    padding: 0;
+
+    &::before {
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      height: auto;
+    }
+  }
+
+  .flow_hop_forward {
+    &::before {
+      left: 16px;
+      right: auto;
+    }
+
+    &::after {
+      left: 12.5px;
+      right: auto;
+      bottom: 6px;
+      transform: rotate(135deg);
+    }
+  }
+
+  .flow_hop_back {
+    &::before {
+      left: auto;
+      right: 16px;
+    }
+
+    &::after {
+      left: auto;
+      right: 12.5px;
+      top: 6px;
+      transform: rotate(-45deg);
+    }
+  }
+
+  .flow_legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .flow_legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

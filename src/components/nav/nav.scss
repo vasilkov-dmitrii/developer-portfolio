@@ -34,6 +34,7 @@
   font-family: "Raleway-Bold", sans-serif;
   font-size: var(--_font-base);
   letter-spacing: 0.2px;
+  white-space: nowrap;
 }
 
 .nav_links {
@@ -57,6 +58,7 @@
 
 .nav_cv {
   margin-left: 8px;
+  white-space: nowrap;
 }
 
 .nav_toggle {
@@ -68,7 +70,8 @@
   font-size: var(--_font-sm);
 }
 
-@media (max-width: 760px) {
+/* Five links plus the CV button need about 850px on one line */
+@media (max-width: 900px) {
   .nav_toggle {
     display: inline-flex;
   }

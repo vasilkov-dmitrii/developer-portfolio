@@ -166,6 +166,32 @@
   }
 }
 
+.case_solution {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--_space-xl);
+  padding: var(--_space-md) var(--_space-lg);
+  border: 1px solid var(--_colors-border-strong);
+  border-radius: var(--_radius-md);
+  font-family: "Raleway-Bold", sans-serif;
+  font-size: var(--_font-md);
+  line-height: 1.4;
+  color: var(--_colors-accent);
+
+  span {
+    font-size: var(--_font-xs);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--_colors-text-muted);
+  }
+
+  &:hover {
+    border-color: var(--_colors-accent);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
 .case_text {
   color: var(--_colors-text-muted);
   margin-bottom: var(--_space-md);

@@ -5,6 +5,7 @@ import type { SectionState } from '../../components/scroll-to-top'
 import { scrollToSection } from '../../utils/scroll'
 import { Hero } from './hero'
 import { Works } from './works'
+import { Solutions } from './solutions'
 import { Experience } from './experience'
 import { Skills } from './skills'
 import { Testimonials } from './testimonials'
@@ -27,6 +28,7 @@ export const MainPage = () => {
             <main id="content" tabIndex={-1}>
                 <Hero />
                 <Works />
+                <Solutions />
                 <Experience />
                 <Skills />
                 <Testimonials />
