@@ -80,8 +80,8 @@ const llmChatBridge: Solution = {
     area: 'Frontend architecture · AI integration',
     year: '2025',
     summary:
-        'The AI library needed React 18, and the banking platform ran React 17. I ran the library in a hidden iframe and connected it to the app with a message bridge, so the AI assistant did not have to wait for a platform upgrade.',
-    plain: 'The banking app and the AI tool could not work together directly. Rather than rebuild the app for one feature, I placed a small invisible helper next to it, like an interpreter in the next room. The app passes the customer’s message to the helper, the helper talks to the AI and brings the answer back. When the AI needs to know something, such as which accounts the customer has, the helper asks the app. The customer just sees a normal chat.',
+        'The AI library needed React 18, and the banking app ran React 17. A hidden iframe and a message bridge let the feature go ahead without a platform upgrade.',
+    plain: 'The app and the AI tool could not work together directly. Instead of rebuilding the app, I put an invisible helper next to it, like an interpreter in the next room, that carries messages between the app and the AI. The customer just sees a normal chat.',
     card: {
         problem: 'The AI library needs React 18. The banking app ran React 17.',
         solution:
@@ -90,10 +90,8 @@ const llmChatBridge: Solution = {
     },
     problem: {
         text: [
-            'The banking platform was getting an AI assistant for transfers. The customer writes what they want in plain words, for example to pay a loan or move money to another account, and the assistant prepares the transfer.',
-            'The chat was built on the Vercel AI SDK. Its useChat hook handles the conversation and the streamed replies, and its tool calls let the AI ask for the data it needs, such as the customer’s accounts.',
-            'The SDK’s React hooks need React 18 or newer. The banking app was on React 17, so the library could not run inside it.',
-            'Upgrading React across a platform used by 100+ credit unions is a project of its own. That upgrade did happen, but about four months later.',
+            'The platform was getting an AI assistant for transfers: the customer describes a transfer in plain words, and the assistant prepares it.',
+            'It was built on the Vercel AI SDK, whose React hooks need React 18. The app ran React 17, and upgrading a platform used by 100+ credit unions is a project of its own. It came about four months later.',
         ],
         conflict: {
             left: { label: 'Vercel AI SDK', note: 'needs React 18+' },
@@ -103,43 +101,38 @@ const llmChatBridge: Solution = {
     approach: {
         lead: 'Don’t change the app. Give the library its own place to run.',
         text: [
-            'I split the chat in two. The banking app keeps everything the customer sees and everything that touches banking data: the chat window, the transfer form and the calls to the bank’s API. The part that talks to the AI moves out into a small separate app built on React 18.',
-            'That small app has no interface of its own. It loads in a hidden iframe, which is a separate invisible page inside the banking app, so the two React versions never meet. The two pages talk through postMessage, the browser’s standard channel for this.',
-            'This kept the SDK, left the platform untouched and limited the new code to one small isolated piece.',
+            'The app keeps everything the customer sees and all the banking data. The AI part moves into a small React 18 app with no interface, loaded in a hidden iframe. The two talk through postMessage, the browser’s channel for this.',
         ],
     },
     process: [
         {
-            title: 'Built the widget as a separate app',
-            text: 'A small React 18 micro-frontend with no interface. It runs useChat, keeps the conversation and catches every tool call the AI makes.',
+            title: 'Built the widget',
+            text: 'A React 18 micro-frontend with no UI that runs the chat logic (useChat).',
         },
         {
-            title: 'Designed the message bridge',
-            text: 'A typed, versioned set of messages over postMessage. The widget starts with a handshake: it reports that it is ready and receives its settings. After that the app sends the customer’s messages, and the widget sends back the conversation, its status and any errors.',
+            title: 'Designed the bridge',
+            text: 'Typed, versioned messages over postMessage, starting with a ready handshake.',
         },
         {
-            title: 'Turned tool calls into requests to the app',
-            text: 'The AI has no access to banking data, and it should not have. When it asks for accounts or transfer options, the widget forwards the request to the app and waits. The app fetches the data in the customer’s own session, returns only the fields the AI needs, and the conversation continues.',
+            title: 'Routed the AI’s data requests',
+            text: 'Tool calls go to the app, which answers in the customer’s session and returns only the fields needed.',
         },
         {
-            title: 'Locked the bridge down',
-            text: 'Each side accepts messages only from the other’s exact address and ignores everything else. The AI never makes a transfer itself: it fills in a transfer form in the app, and the customer checks and confirms it.',
+            title: 'Secured it',
+            text: 'Each side accepts messages only from the other’s address. The AI fills in a transfer form; the customer confirms it.',
         },
         {
-            title: 'Connected it to the banking app',
-            text: 'The app loads the hidden iframe and draws the chat with its own components. It shows a loader until the widget is ready, blocks sending while the AI is answering and shows a clear message if something fails.',
+            title: 'Connected the chat',
+            text: 'The app draws the chat itself, with loading and error states.',
         },
         {
-            title: 'Hosted and automated the widget',
-            text: 'The widget lives on its own domain on AWS (S3, CloudFront, Route53). A GitLab CI/CD pipeline builds and deploys it to the development and production environments, separately from the banking app.',
+            title: 'Deployed it separately',
+            text: 'Own domain on AWS (S3, CloudFront, Route53), delivered by GitLab CI/CD.',
         },
     ],
     solution: {
-        lead: 'One chat for the customer, three cooperating pieces under the hood.',
-        text: [
-            'The banking app shows the conversation and owns the customer’s data. The hidden widget runs the conversation with the AI. The AI middleware, built by the backend team, talks to the language model.',
-            'A transfer always ends the same way: the AI opens a form that is already filled in, and the customer checks it and confirms.',
-        ],
+        lead: 'One chat for the customer, three pieces under the hood.',
+        text: [],
         diagram: {
             title: 'How one message travels',
             alt: 'Diagram: the banking app on React 17 exchanges messages with a hidden iframe on React 18 through postMessage. The iframe runs the Vercel AI SDK and talks to the AI middleware over HTTPS. Customer messages and banking data go from the app to the iframe; replies and requests for data come back.',
@@ -179,22 +172,22 @@ const llmChatBridge: Solution = {
                     via: 'postMessage',
                     forward: {
                         label: 'messages, data',
-                        text: 'The customer types a message. The app passes it to the hidden widget.',
+                        text: 'The customer writes a message, and the app passes it to the widget.',
                     },
                     back: {
                         label: 'replies, data requests',
-                        text: 'The widget hands the reply to the app. Text appears in the chat. A data request is answered by the app in the customer’s session, and the cycle repeats until the transfer form is ready.',
+                        text: 'Text goes to the chat. Data requests are answered by the app, and the cycle repeats.',
                     },
                 },
                 {
                     via: 'HTTPS · CORS',
                     forward: {
                         label: 'request',
-                        text: 'The widget sends the conversation to the AI middleware through the Vercel AI SDK.',
+                        text: 'The widget sends it to the AI middleware.',
                     },
                     back: {
                         label: 'streamed reply',
-                        text: 'The reply streams back: text for the customer, or a request for data the AI needs, such as the list of accounts.',
+                        text: 'The reply streams back: text, or a request for data such as the customer’s accounts.',
                     },
                 },
             ],
@@ -204,20 +197,16 @@ const llmChatBridge: Solution = {
         outcome:
             'The AI assistant was delivered on React 17, without waiting for the platform upgrade.',
         points: [
-            'For the customer it is one normal chat inside the app. The iframe is invisible, and every transfer is confirmed in a familiar form.',
-            'The banking app stayed on React 17: no upgrade and no risk for the rest of the platform.',
-            'The widget was deployed on its own, so it could be updated without a release of the banking app.',
-            'When the platform moved to React 18 about four months later, I moved the chat into the app in a little over a week and deleted the iframe. The tool handlers and the message contract stayed. Only the transport changed, from postMessage to a direct call.',
+            'For the customer it is one normal chat. The iframe is invisible.',
+            'No risk for the platform: the app stayed on React 17, and the widget was released separately.',
+            'Easy to remove: when React 18 arrived about four months later, I moved the chat into the app in just over a week and deleted the iframe.',
         ],
     },
     contribution: [
-        'Designed the architecture: a widget with no UI in a hidden iframe, plus a postMessage bridge.',
-        'Built the widget on React 18 and the Vercel AI SDK, including the request and response layer for tool calls.',
-        'Built most of the app side: the message service with origin checks, the handlers that answer the AI’s data requests, the chat UI and the transfer forms shown in the chat.',
-        'Set up delivery of the widget to AWS with GitLab CI/CD.',
-        'Covered the integration and the tool handlers with unit tests.',
-        'Worked with the backend team, who built the AI middleware and its prompts.',
-        'After the React 18 upgrade, moved the chat into the app and removed the iframe.',
+        'Designed the architecture and built the widget and the bridge.',
+        'Built most of the app side: chat UI, data handlers, transfer forms and unit tests.',
+        'Set up the widget’s delivery to AWS with GitLab CI/CD.',
+        'Worked with the backend team, who built the AI middleware.',
     ],
     stack: [
         'Vercel AI SDK (useChat, tool calls)',

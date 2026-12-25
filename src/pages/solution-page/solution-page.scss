@@ -1,5 +1,3 @@
-@use "../../styles/default" as *;
-
 $mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 @mixin label {
@@ -150,10 +148,11 @@ $mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
   color: #fb7185;
 }
 
+/* A compact numbered list: one line of text per step, two columns on desktop */
 .sol_steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--_space-md);
+  gap: var(--_space-lg) var(--_space-xl);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -161,19 +160,27 @@ $mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 }
 
 .sol_step {
-  @include card;
-  padding: var(--_space-lg);
+  position: relative;
+  padding-left: 44px;
   counter-increment: step;
 
   &::before {
-    content: "Step " counter(step);
-    display: block;
-    margin-bottom: 6px;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+    border-radius: 50%;
+    background: var(--_colors-accent-soft);
     font-family: $mono;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--_colors-accent);
+    font-size: 13px;
+    line-height: 1;
+    color: #67e8f9;
   }
 
   h3 {
@@ -184,9 +191,9 @@ $mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
   }
 
   p {
-    margin-top: 6px;
+    margin-top: 2px;
     font-size: 0.9375rem;
-    line-height: 1.6;
+    line-height: 1.55;
     color: #b6c2d1;
   }
 }
