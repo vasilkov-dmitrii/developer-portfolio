@@ -83,10 +83,6 @@ export const SolutionPage = () => {
                             <span className="case_meta_label">Area</span>
                             <span>{solution.area}</span>
                         </div>
-                        <div>
-                            <span className="case_meta_label">Year</span>
-                            <span>{solution.year}</span>
-                        </div>
                     </div>
                 </header>
 

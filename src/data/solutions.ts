@@ -38,7 +38,6 @@ export type Solution = {
     company: string
     role: string
     area: string
-    year: string
     summary: string
     plain: string
     card: {
@@ -78,7 +77,6 @@ const llmChatBridge: Solution = {
     company: 'Access Softek',
     role: 'Frontend Lead',
     area: 'Frontend architecture · AI integration',
-    year: '2025',
     summary:
         'The AI library needed React 18, and the banking app ran React 17. A hidden iframe and a message bridge let the feature go ahead without a platform upgrade.',
     plain: 'The app and the AI tool could not work together directly. Instead of rebuilding the app, I put an invisible helper next to it, like an interpreter in the next room, that carries messages between the app and the AI. The customer just sees a normal chat.',
@@ -222,5 +220,149 @@ const llmChatBridge: Solution = {
     relatedProject: Routes.AI_CHAT,
 }
 
+const proPayCardPayments: Solution = {
+    slug: 'propay-card-payments',
+    title: 'Card payments through ProPay, with no card data on the bank’s servers',
+    company: 'Access Softek',
+    role: 'Senior Frontend Developer',
+    area: 'Payments · Third-party integration',
+    summary:
+        'Customers needed to pay by card inside the banking app. I connected the app directly to ProPay, the payment processor, so the card never passes through the bank’s servers and the customer never leaves the screen.',
+    plain: 'Think of a courier. The app hands the customer’s card details straight to the payment company in a sealed envelope and gets back a receipt number. The bank keeps only the receipt number, never the card itself.',
+    card: {
+        problem:
+            'Card data must not reach the bank’s servers, and ProPay’s interface expects a page redirect.',
+        solution:
+            'Talk to ProPay from the app in the background: send the card directly, then decrypt the reply.',
+        result: 'Card payments inside the app. The bank stores only a token.',
+    },
+    problem: {
+        text: [
+            'The platform needed “Pay by card”: customers pay into their accounts and loans with a bank card, through ProPay, a payment processor.',
+            'Card details should never reach the bank’s servers. ProPay accepts them straight from the browser, but its interface is made for classic web pages: submit a form, get redirected to a result page. In a single-page app that breaks the flow.',
+        ],
+        conflict: {
+            left: { label: 'ProPay interface', note: 'form + page redirect' },
+            right: { label: 'Banking app', note: 'single page, no reloads' },
+        },
+    },
+    approach: {
+        lead: 'Keep the customer in the app, and let the card bypass the bank.',
+        text: [
+            'The app speaks ProPay’s protocol itself, in the background. It sends the card straight to ProPay, reads the reply page without showing it and decrypts the result. The bank’s servers get only a token that stands for the card.',
+        ],
+    },
+    process: [
+        {
+            title: 'Built the ProPay client',
+            text: 'A service that encrypts the request settings (AES) with a short-lived key from the backend and decrypts ProPay’s reply.',
+        },
+        {
+            title: 'Sent the card directly',
+            text: 'The card form posts from the browser to ProPay. The bank gets a token and a masked number.',
+        },
+        {
+            title: 'Read the reply without a redirect',
+            text: 'ProPay answers with a web page. The app parses it in memory, so the customer stays on the screen.',
+        },
+        {
+            title: 'Checked the card first',
+            text: 'Card number (Luhn), card type, blocked card ranges and cardholder name match.',
+        },
+        {
+            title: 'Handled every failure',
+            text: 'Network errors, ProPay errors and unreadable replies get a clear message. An expired key is renewed automatically.',
+        },
+        {
+            title: 'Built the payment flow',
+            text: 'Saved cards, a payment form with fee and total, recurring payments and a confirmation step.',
+        },
+    ],
+    solution: {
+        lead: 'The card goes to ProPay. Only a token goes to the bank.',
+        text: [],
+        diagram: {
+            title: 'How a card is added',
+            alt: 'Diagram: the banking app in the browser sits between the bank’s servers and ProPay. The app gets a short-lived key from the bank, sends the card data straight to ProPay, receives an encrypted token back and saves only the token and a masked number at the bank.',
+            nodes: [
+                {
+                    kind: 'external',
+                    title: 'Bank servers',
+                    tag: 'API',
+                    note: 'Never see the card',
+                    items: ['Issue a short-lived key', 'Store the token'],
+                },
+                {
+                    kind: 'visible',
+                    title: 'Banking app',
+                    tag: 'Browser',
+                    note: 'What the customer sees',
+                    items: [
+                        'Card form and checks',
+                        'ProPay client',
+                        'Encrypt, send, decrypt',
+                    ],
+                },
+                {
+                    kind: 'external',
+                    title: 'ProPay',
+                    tag: 'Processor',
+                    note: 'Keeps the card',
+                    items: ['Stores the card', 'Returns a token'],
+                },
+            ],
+            links: [
+                {
+                    via: 'GraphQL',
+                    forward: {
+                        label: 'short-lived key',
+                        text: 'The app asks the bank for a short-lived key.',
+                    },
+                    back: {
+                        label: 'token, masked number',
+                        text: 'The app saves the token and a masked number at the bank. Payments later use the token.',
+                    },
+                },
+                {
+                    via: 'HTTPS',
+                    forward: {
+                        label: 'card data',
+                        text: 'The card goes straight from the browser to ProPay, with the encrypted settings.',
+                    },
+                    back: {
+                        label: 'encrypted token',
+                        text: 'ProPay stores the card and replies with an encrypted token, which the app decrypts.',
+                    },
+                },
+            ],
+        },
+    },
+    result: {
+        outcome:
+            'Customers pay by card without leaving the app, and full card data never reaches the bank’s servers.',
+        points: [
+            'One smooth flow, with no redirect to a third-party page.',
+            'The bank stores only a token and a masked number.',
+            'Still in the product. I later hardened its error handling.',
+        ],
+    },
+    contribution: [
+        'Built the frontend of the feature from the first commit: card form, saved cards, payment form and confirmation.',
+        'Wrote the ProPay client: encryption, direct submission, reply parsing and error handling.',
+        'Wrote the card checks and the unit tests, including every failure path of the ProPay call.',
+        'Worked with the backend team on the API for keys, saved cards and payments.',
+    ],
+    stack: [
+        'ProPay API',
+        'AES encryption',
+        'React',
+        'TypeScript',
+        'GraphQL (Apollo)',
+        'React Hook Form',
+        'Jest',
+    ],
+    relatedProject: Routes.D_BANKING,
+}
+
 /** To add a solution: describe it as its own object above, then list it here. */
-export const solutions: Solution[] = [llmChatBridge]
+export const solutions: Solution[] = [llmChatBridge, proPayCardPayments]

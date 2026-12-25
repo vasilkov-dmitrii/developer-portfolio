@@ -33,7 +33,7 @@ export const WorkPage: React.FC<IWorkPage> = ({
         caseStudies.length > 1
             ? caseStudies[(index + 1) % caseStudies.length]
             : undefined
-    const solution = solutions.find(
+    const relatedSolutions = solutions.filter(
         (item) => item.relatedProject && item.relatedProject === id
     )
 
@@ -98,15 +98,16 @@ export const WorkPage: React.FC<IWorkPage> = ({
                                 <li key={item}>{item}</li>
                             ))}
                         </ul>
-                        {solution && (
+                        {relatedSolutions.map((solution) => (
                             <Link
+                                key={solution.slug}
                                 to={solutionPath(solution.slug)}
                                 className="case_solution"
                             >
                                 <span>Solution story</span>
                                 {solution.title} →
                             </Link>
-                        )}
+                        ))}
                     </section>
 
                     <section className="case_section">
