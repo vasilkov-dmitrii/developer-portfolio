@@ -24,5 +24,8 @@ export type Stat = { value: string; label: string }
 export const getStats = (): Stat[] => [
     { value: `${yearsOfExperience()}+`, label: 'years building frontend' },
     { value: '100+', label: 'credit unions on my current platform' },
-    { value: '−30%', label: 'manual QA time after my Playwright E2E suite' },
+    {
+        value: '−30%',
+        label: 'manual QA time for my team, with Playwright visual tests',
+    },
 ]

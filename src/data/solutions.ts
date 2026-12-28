@@ -36,6 +36,8 @@ export type Solution = {
     slug: string
     title: string
     company: string
+    /** Header label for `company`; defaults to "Company". Use for own products. */
+    companyLabel?: string
     role: string
     area: string
     summary: string
@@ -364,5 +366,306 @@ const proPayCardPayments: Solution = {
     relatedProject: Routes.D_BANKING,
 }
 
+const playwrightVisualTests: Solution = {
+    slug: 'playwright-visual-tests',
+    title: 'Screenshot tests that cut my team’s manual QA time by about 30%',
+    company: 'Access Softek',
+    role: 'Senior Frontend Developer',
+    area: 'Test automation · Visual regression',
+    summary:
+        'QA re-checked my team’s transfer screens by hand before each release. Now Playwright opens every screen, takes screenshots and compares them with approved ones on each merge request.',
+    plain: 'It is a “spot the difference” game played by a machine. For every code change it photographs each screen and compares the photo with an approved one. People look only when something has changed.',
+    card: {
+        problem:
+            'QA re-checked dozens of transfer screen states by hand, on desktop and mobile.',
+        solution:
+            'Playwright compares a screenshot of every state with an approved one on each merge request.',
+        result: 'About 30% less manual QA time for my team.',
+    },
+    problem: {
+        text: [
+            'My team owns the transfer screens of the banking app: between accounts, to other members, loan payments, investments and more. Each has many states, on desktop and mobile.',
+            'QA re-checked them by hand before each release. Unit tests could not take this over, because they do not see a shifted button or a missing field.',
+        ],
+        conflict: {
+            left: {
+                label: 'Dozens of screen states',
+                note: 'desktop + mobile',
+            },
+            right: { label: 'Checked by hand', note: 'before each release' },
+        },
+    },
+    approach: {
+        lead: 'Let a machine do the looking, and tell QA exactly what it covers.',
+        text: [
+            'Playwright, a browser automation tool, opens each screen with fixed data, takes a screenshot and compares it with an approved one. Tests name the manual test cases they cover, so QA can take those off the hand-checked list.',
+        ],
+    },
+    process: [
+        {
+            title: 'Fixed data',
+            text: 'The app runs as a test build with mocked server replies, so a screen always shows the same accounts and amounts.',
+        },
+        {
+            title: 'Every state, two screen sizes',
+            text: 'Form, dropdowns, confirmation, success and error, on desktop and on a phone-sized screen.',
+        },
+        {
+            title: 'Stable screenshots',
+            text: 'Tests run in one Docker image, wait for animations to stop and allow a 0.25% pixel difference.',
+        },
+        {
+            title: 'More than pixels',
+            text: 'Each screenshot step also checks that no error page is shown and runs an accessibility scan.',
+        },
+        {
+            title: 'Linked to manual test cases',
+            text: 'Tests are tagged with the manual test cases they cover.',
+        },
+        {
+            title: 'Part of the pipeline',
+            text: 'Runs on merge requests that touch the app. A changed screen fails the pipeline until it is fixed or approved.',
+        },
+    ],
+    solution: {
+        lead: 'Every code change gets a visual check before it is merged.',
+        text: [],
+        diagram: {
+            title: 'How a change is checked',
+            alt: 'Diagram: a merge request starts Playwright tests in the GitLab pipeline. The tests open a test build of the banking app in a Chromium browser, take screenshots of the transfer screens and compare them with approved ones. The result goes back to the merge request as passed or failed.',
+            nodes: [
+                {
+                    kind: 'external',
+                    title: 'Merge request',
+                    tag: 'GitLab CI',
+                    note: 'Every code change',
+                    items: ['Starts the pipeline', 'Shows pass or fail'],
+                },
+                {
+                    kind: 'visible',
+                    title: 'Playwright tests',
+                    tag: 'Docker',
+                    note: 'Do the checking',
+                    items: [
+                        'Steps of a customer',
+                        'Desktop and mobile',
+                        'Compare with approved screenshots',
+                    ],
+                },
+                {
+                    kind: 'external',
+                    title: 'Banking app',
+                    tag: 'Test build',
+                    note: 'Under test',
+                    items: ['Transfer screens', 'Fixed, mocked data'],
+                },
+            ],
+            links: [
+                {
+                    via: 'Pipeline',
+                    forward: {
+                        label: 'code change',
+                        text: 'A developer opens a merge request, and the pipeline starts the tests.',
+                    },
+                    back: {
+                        label: 'pass or fail',
+                        text: 'If a screen changed, the pipeline fails until the change is fixed or approved.',
+                    },
+                },
+                {
+                    via: 'Chromium',
+                    forward: {
+                        label: 'customer steps',
+                        text: 'Playwright opens each transfer screen and clicks through it like a customer.',
+                    },
+                    back: {
+                        label: 'screenshots',
+                        text: 'It takes a screenshot of every state and compares it with the approved one.',
+                    },
+                },
+            ],
+        },
+    },
+    result: {
+        outcome: 'Manual QA time for my team’s screens went down by about 30%.',
+        points: [
+            'The number is for my team’s transfer screens, not for the whole platform.',
+            '85 visual tests run on merge requests, tagged with about 100 manual test cases, with about 250 approved screenshots for each screen size.',
+            'Layout bugs show up in the merge request, before the build reaches QA.',
+        ],
+    },
+    contribution: [
+        'Created the page objects (reusable screen descriptions) for the internal and investment transfer screens.',
+        'Wrote visual tests for pay my loan and new card, payees, skip a payment, sub-user approval, transfer activity and scheduled transfers.',
+        'Linked manual test cases to automated tests, in the visual tests and across the transfer unit tests.',
+        'Kept the tests reliable as features changed: updated screenshots and fixed unstable tests.',
+        'Worked inside the platform’s shared Playwright framework, built by colleagues, together with teammates who wrote most of the transfer tests.',
+    ],
+    stack: [
+        'Playwright',
+        'Visual regression',
+        'TypeScript',
+        'Docker',
+        'GitLab CI/CD',
+        'axe accessibility checks',
+        'Jest',
+    ],
+    relatedProject: Routes.D_BANKING,
+}
+
+const spendlyAiTasks: Solution = {
+    slug: 'spendly-ai-tasks',
+    title: 'AI receipt scanning without duplicates, double counting or endless spinners',
+    company: 'Spendly (own product)',
+    companyLabel: 'Project',
+    role: 'Full Stack Engineer',
+    area: 'Full stack · AI integration',
+    summary:
+        'Spendly turns a photo of a receipt into an expense with AI. AI answers are slow and can fail or repeat, so every AI job runs as a tracked task whose answer is accepted only once.',
+    plain: 'It works like a ticket at a repair shop. You hand over the receipt and get a ticket, and the shop tells you when the job is done. A ticket can be used only once, and one that nobody answers expires, so nothing is saved twice and no one is left waiting.',
+    card: {
+        problem:
+            'AI answers are slow and can fail, and a repeated answer or a double click can save things twice.',
+        solution:
+            'Every AI job is a tracked task. The answer comes back through a callback and is accepted only once.',
+        result: 'One pattern runs all seven AI features of the app.',
+    },
+    problem: {
+        text: [
+            'Spendly is my expense tracker. Its main feature: take a photo of a receipt, and AI turns it into an expense with the shop, the date, the category and every item.',
+            'An AI answer takes time and can fail, and things can happen twice: a repeated answer, a double click, a second tab. Early versions had two such bugs: a stuck task blocked the screen, and the same analysis could start twice.',
+        ],
+        conflict: {
+            left: { label: 'AI answer', note: 'slow, may fail or repeat' },
+            right: { label: 'Expense data', note: 'must be exact' },
+        },
+    },
+    approach: {
+        lead: 'Give every AI job a ticket with a status, and let each step happen only once.',
+        text: [
+            'The app saves a task before it calls the AI. A separate service does the AI work and sends the answer back through a callback. The app accepts it only while the task is still open.',
+        ],
+    },
+    process: [
+        {
+            title: 'Split the AI into its own service',
+            text: 'A .NET service does all the AI work. The Next.js app keeps the users, the data and the interface.',
+        },
+        {
+            title: 'Saved a task first',
+            text: 'Each upload becomes a task before the file goes to the AI. Limits are checked up front.',
+        },
+        {
+            title: 'Accepted each answer once',
+            text: 'The callback moves the task to “ready for review” in one database step. If it has already moved, the answer is ignored.',
+        },
+        {
+            title: 'Let the user confirm',
+            text: 'The parsed receipt waits for review. Confirming creates the expense once, even on a double click.',
+        },
+        {
+            title: 'Cleaned up lost jobs',
+            text: 'Every 5 minutes a watchdog fails jobs with no answer for 15 minutes, so the user can retry.',
+        },
+        {
+            title: 'Showed progress live',
+            text: 'The service signals when a job ends. The app relays it to the browser, with polling as a fallback.',
+        },
+    ],
+    solution: {
+        lead: 'Every result is saved in one place, the callback, and only once.',
+        text: [],
+        diagram: {
+            title: 'How a receipt becomes an expense',
+            alt: 'Diagram: the Spendly app in the browser sends a receipt photo to the app server. The server saves a task and sends the file to a separate AI service. The service reads the receipt and calls the server back with the result, which is accepted once. The server then tells the browser the receipt is ready for review.',
+            nodes: [
+                {
+                    kind: 'external',
+                    title: 'Spendly app',
+                    tag: 'Web, Android',
+                    note: 'What the user sees',
+                    items: [
+                        'Receipt photo upload',
+                        'Live task status',
+                        'Review and confirm',
+                    ],
+                },
+                {
+                    kind: 'visible',
+                    title: 'App server',
+                    tag: 'Next.js',
+                    note: 'Keeps the records',
+                    items: [
+                        'Task with a status',
+                        'Accepts each answer once',
+                        'Watchdog for lost jobs',
+                    ],
+                },
+                {
+                    kind: 'external',
+                    title: 'AI service',
+                    tag: '.NET',
+                    note: 'Reads the receipt',
+                    items: ['Language model', 'Sends the answer back'],
+                },
+            ],
+            links: [
+                {
+                    via: 'HTTPS · SSE',
+                    forward: {
+                        label: 'receipt photo',
+                        text: 'The user uploads a receipt. The server checks the limits and saves a task.',
+                    },
+                    back: {
+                        label: 'live status',
+                        text: 'The browser learns the receipt is ready. The user reviews it and confirms.',
+                    },
+                },
+                {
+                    via: 'HTTP · callback',
+                    forward: {
+                        label: 'file + context',
+                        text: 'The server sends the file to the AI service, with the user’s categories and shops.',
+                    },
+                    back: {
+                        label: 'result callback',
+                        text: 'The service reads the receipt and calls back. The server accepts the answer once.',
+                    },
+                },
+            ],
+        },
+    },
+    result: {
+        outcome:
+            'One pattern now runs all seven AI features of the app, from receipt scanning to bank statement import.',
+        points: [
+            'A repeated or late answer changes nothing: no duplicate items, no extra usage counted.',
+            'A job with no answer in 15 minutes fails with a clear message and a “Try again” link.',
+            'Live in Spendly, on the web and in the Android app.',
+        ],
+    },
+    contribution: [
+        'Designed and built it end to end: the Next.js app, the .NET AI service and the database.',
+        'Wrote the task model: statuses, once-only acceptance of answers and the watchdog.',
+        'Built the live updates (WebSocket to server-sent events) and the review screen.',
+    ],
+    stack: [
+        'Next.js',
+        'TypeScript',
+        '.NET',
+        'PostgreSQL',
+        'Prisma',
+        'Server-Sent Events',
+        'WebSocket',
+        'Zod',
+    ],
+    relatedProject: Routes.SPENDLY,
+}
+
 /** To add a solution: describe it as its own object above, then list it here. */
-export const solutions: Solution[] = [llmChatBridge, proPayCardPayments]
+export const solutions: Solution[] = [
+    llmChatBridge,
+    proPayCardPayments,
+    playwrightVisualTests,
+    spendlyAiTasks,
+]

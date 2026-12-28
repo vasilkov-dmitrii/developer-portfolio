@@ -61,7 +61,7 @@ export const worksConfig: WorkItem[] = [
         description:
             'White-label digital banking platform serving 100+ credit unions across North America.',
         outcome:
-            'Playwright E2E suite cut manual QA time by 30%; unit coverage raised to 80%.',
+            'Playwright visual tests cut my team’s manual QA time by about 30%; unit coverage raised to 80%.',
         role: 'Senior Frontend Developer',
         stack: ['React', 'TypeScript', 'GraphQL', 'Apollo'],
         linkTo: Routes.D_BANKING,

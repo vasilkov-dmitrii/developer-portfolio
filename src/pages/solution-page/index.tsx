@@ -72,7 +72,9 @@ export const SolutionPage = () => {
                     <p className="case_lead">{solution.summary}</p>
                     <div className="case_meta">
                         <div>
-                            <span className="case_meta_label">Company</span>
+                            <span className="case_meta_label">
+                                {solution.companyLabel ?? 'Company'}
+                            </span>
                             <span>{solution.company}</span>
                         </div>
                         <div>

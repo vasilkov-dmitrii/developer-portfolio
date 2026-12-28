@@ -16,7 +16,7 @@ export const experience: ExperienceItem[] = [
         summary:
             'White-label digital banking platform serving 100+ credit unions across North America.',
         achievements: [
-            'Built a Playwright end-to-end suite that cut manual QA time by 30%.',
+            'Wrote Playwright visual tests for my team’s transfer screens, which helped cut the team’s manual QA time by about 30%.',
             'Raised unit test coverage to 80%.',
             'Shipped an AI chat advisor with React and the Vercel AI SDK, deployed to AWS (S3, CloudFront, Route53) through CI/CD.',
             'Integrated the third-party ProPay service and refactored legacy code.',
