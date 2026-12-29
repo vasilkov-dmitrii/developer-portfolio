@@ -206,7 +206,8 @@
   }
 }
 
-/* On a phone the three boxes share one row equally: smaller type, and names may wrap */
+/* On a phone the three boxes share one row: smaller type, and names may wrap.
+   A box never gets narrower than its longest word. */
 @media (max-width: 560px) {
   .sol_card_flow {
     width: 100%;
@@ -215,7 +216,7 @@
 
     li {
       flex: 1 1 0;
-      min-width: 0;
+      min-width: min-content;
       align-items: stretch;
       gap: 4px;
     }
@@ -234,7 +235,7 @@
 
   .sol_card_node {
     flex: 1 1 0;
-    min-width: 0;
+    min-width: min-content;
     justify-content: center;
     padding: 6px 7px;
     white-space: normal;
@@ -246,5 +247,12 @@
     span {
       font-size: 10px;
     }
+  }
+}
+
+/* The narrowest phones: a little less padding leaves room for the longest names */
+@media (max-width: 360px) {
+  .sol_card_node {
+    padding: 6px 5px;
   }
 }
