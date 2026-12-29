@@ -516,12 +516,12 @@ const playwrightVisualTests: Solution = {
 const spendlyAiTasks: Solution = {
     slug: 'spendly-ai-tasks',
     title: 'AI receipt scanning without duplicates, double counting or endless spinners',
-    company: 'Spendly (own product)',
+    company: 'Moneyahead (own product)',
     companyLabel: 'Project',
     role: 'Full Stack Engineer',
     area: 'Full stack · AI integration',
     summary:
-        'Spendly turns a photo of a receipt into an expense with AI. AI answers are slow and can fail or repeat, so every AI job runs as a tracked task whose answer is accepted only once.',
+        'Moneyahead turns a photo of a receipt into an expense with AI. AI answers are slow and can fail or repeat, so every AI job runs as a tracked task whose answer is accepted only once.',
     plain: 'It works like a ticket at a repair shop. You hand over the receipt and get a ticket, and the shop tells you when the job is done. A ticket can be used only once, and one that nobody answers expires, so nothing is saved twice and no one is left waiting.',
     card: {
         problem:
@@ -532,7 +532,7 @@ const spendlyAiTasks: Solution = {
     },
     problem: {
         text: [
-            'Spendly is my expense tracker. Its main feature: take a photo of a receipt, and AI turns it into an expense with the shop, the date, the category and every item.',
+            'Moneyahead is my AI budget planner. A core feature: take a photo of a receipt, and AI turns it into an expense with the shop, the date, the category and every item.',
             'An AI answer takes time and can fail, and things can happen twice: a repeated answer, a double click, a second tab. Early versions had two such bugs: a stuck task blocked the screen, and the same analysis could start twice.',
         ],
         conflict: {
@@ -577,11 +577,11 @@ const spendlyAiTasks: Solution = {
         text: [],
         diagram: {
             title: 'How a receipt becomes an expense',
-            alt: 'Diagram: the Spendly app in the browser sends a receipt photo to the app server. The server saves a task and sends the file to a separate AI service. The service reads the receipt and calls the server back with the result, which is accepted once. The server then tells the browser the receipt is ready for review.',
+            alt: 'Diagram: the Moneyahead app in the browser sends a receipt photo to the app server. The server saves a task and sends the file to a separate AI service. The service reads the receipt and calls the server back with the result, which is accepted once. The server then tells the browser the receipt is ready for review.',
             nodes: [
                 {
                     kind: 'external',
-                    title: 'Spendly app',
+                    title: 'App',
                     tag: 'Web, Android',
                     note: 'What the user sees',
                     items: [
@@ -641,7 +641,7 @@ const spendlyAiTasks: Solution = {
         points: [
             'A repeated or late answer changes nothing: no duplicate items, no extra usage counted.',
             'A job with no answer in 15 minutes fails with a clear message and a “Try again” link.',
-            'Live in Spendly, on the web and in the Android app.',
+            'Live in Moneyahead, on the web and in the Android app.',
         ],
     },
     contribution: [
@@ -662,10 +662,148 @@ const spendlyAiTasks: Solution = {
     relatedProject: Routes.SPENDLY,
 }
 
+const goodokNextMigration: Solution = {
+    slug: 'goodok-nextjs-seo',
+    title: 'From React to Next.js: daily visitors grew from 2,800 to 4,500',
+    company: 'MTS Group',
+    role: 'Frontend Developer',
+    area: 'SEO · Frontend architecture',
+    summary:
+        'GOOD’OK is the MTS ringback tone service. I built its first version in React, then moved it to Next.js so that search engines receive ready pages.',
+    plain: 'A search engine is like a passer-by who only looks in the shop window. The first version kept everything inside the shop, so the window was almost empty. I moved the goods into the window.',
+    card: {
+        problem:
+            'The React app built its pages in the browser, so search engines received an almost empty page.',
+        solution:
+            'Move the front end to Next.js, where the server returns a ready page with its content.',
+        result: 'Daily traffic grew from 2,800 to 4,500 visitors.',
+    },
+    problem: {
+        text: [
+            'GOOD’OK lets an MTS subscriber replace the standard dial tone with a melody. I built its first version from scratch in three months, in React, and took it to production.',
+            'A React app builds the page in the browser. The server sends an almost empty page, and the content appears only after the scripts run. People do not notice it, but a search engine gets little to read.',
+        ],
+        conflict: {
+            left: { label: 'React app', note: 'page built in the browser' },
+            right: {
+                label: 'Search engines',
+                note: 'read what the server sends',
+            },
+        },
+    },
+    approach: {
+        lead: 'Build the page on the server, where search engines can read it.',
+        text: [
+            'Next.js is a framework on top of React that builds pages on the server. I moved the front end to it, so every address returns a ready page with its content, and React takes over in the browser.',
+        ],
+    },
+    process: [
+        {
+            title: 'Built the prototype',
+            text: 'A React app from scratch in three months. It set the architecture of the project.',
+        },
+        {
+            title: 'Released it',
+            text: 'Took the prototype to production, with its own routing between screens.',
+        },
+        {
+            title: 'Made it lighter and measurable',
+            text: 'Lazy loading cut the size of the first download. Google Analytics tracked 40+ events.',
+        },
+        {
+            title: 'Moved it to Next.js',
+            text: 'Rebuilt the front end on Next.js, so the server returns ready pages.',
+        },
+    ],
+    solution: {
+        lead: 'The same service, but the page is ready before it reaches the browser.',
+        text: [],
+        diagram: {
+            title: 'How a page is served after the move',
+            alt: 'Diagram: a search engine or a visitor asks the Next.js server for a page. The server gets the data from the service API, builds the page and returns it ready, with its content.',
+            nodes: [
+                {
+                    kind: 'external',
+                    title: 'Search engine',
+                    tag: 'or visitor',
+                    note: 'Asks for a page',
+                    items: ['Gets a ready page', 'Can read the content'],
+                },
+                {
+                    kind: 'visible',
+                    title: 'Next.js server',
+                    tag: 'React',
+                    note: 'Builds the page',
+                    items: [
+                        'HTML with the content',
+                        'React for the interactive part',
+                    ],
+                },
+                {
+                    kind: 'external',
+                    title: 'Service API',
+                    tag: 'Backend',
+                    note: 'Holds the data',
+                    items: ['Melody catalog'],
+                },
+            ],
+            links: [
+                {
+                    via: 'HTTPS',
+                    forward: {
+                        label: 'page request',
+                        text: 'A search engine or a visitor opens an address.',
+                    },
+                    back: {
+                        label: 'ready page',
+                        text: 'The server returns the ready page. In the browser, React makes it interactive.',
+                    },
+                },
+                {
+                    via: 'REST API',
+                    forward: {
+                        label: 'data request',
+                        text: 'The server asks the service API for the data of that page.',
+                    },
+                    back: {
+                        label: 'page data',
+                        text: 'The API answers, and the server builds the page with the content in it.',
+                    },
+                },
+            ],
+        },
+    },
+    result: {
+        outcome:
+            'Daily traffic grew from 2,800 to 4,500 visitors after the move to Next.js.',
+        points: [
+            'That is about 60% more visitors a day.',
+            'Search engines receive a ready page with its content instead of an almost empty one.',
+            'The site still runs on Next.js today.',
+        ],
+    },
+    contribution: [
+        'Built the React prototype from scratch in three months and took it to production.',
+        'Moved the front end to Next.js for search engines.',
+        'Added lazy loading and analytics for 40+ events.',
+        'Built a promo widget for the service that was featured on the main MTS website.',
+    ],
+    stack: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Styled Components',
+        'REST API',
+        'Google Analytics',
+    ],
+    relatedProject: Routes.GOODOK,
+}
+
 /** To add a solution: describe it as its own object above, then list it here. */
 export const solutions: Solution[] = [
     llmChatBridge,
     proPayCardPayments,
     playwrightVisualTests,
     spendlyAiTasks,
+    goodokNextMigration,
 ]

@@ -43,10 +43,10 @@ export const worksConfig: WorkItem[] = [
         featured: true,
     },
     {
-        name: 'Spendly — AI Receipt Scanner',
+        name: 'Moneyahead — AI Budget Planner',
         slug: 'spendly',
         description:
-            'Full-stack AI expense tracker. Scan a receipt, import a bank statement, set budgets, and see spending on a live dashboard.',
+            'Full-stack AI budget planner. Scan receipts, import a bank statement, set budgets, and see where the money goes, down to every item.',
         outcome: 'Designed and shipped as a full product; live on web and Android.',
         role: 'Full Stack Engineer',
         stack: ['Next.js', 'Node.js', 'Prisma', 'PostgreSQL'],

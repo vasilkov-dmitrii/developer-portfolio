@@ -26,9 +26,9 @@ import eventRutaDetails from '../../img/event-ruta-05-details.webp'
 import eventRutaRestaurants from '../../img/event-ruta-06-restaurants.webp'
 
 const spendlyProject: IWorkPage = {
-    projectTitle: 'Spendly — AI Receipt Scanner · Full Stack',
+    projectTitle: 'Moneyahead — AI Budget Planner · Full Stack',
     projectDescription:
-        'A full-stack AI expense tracker. Snap a receipt and Spendly turns it into a categorized expense — merchant, line items, and totals — with budgets, bank-statement import, and a live analytics dashboard on the web and Android.',
+        'A full-stack AI budget planner. Scan a receipt or import a bank statement, and Moneyahead shows spending down to every item, keeps budgets with a month-end forecast, and points out where you overpay. On the web and Android.',
     slides: [
         spendlyHome,
         spendlyLimits,
@@ -53,11 +53,11 @@ const spendlyProject: IWorkPage = {
         'LLM receipt scanning',
     ],
     contributionsToProjectList: [
-        'Designed and shipped Spendly as a full-stack product: a Next.js dashboard, API routes, and a Prisma/PostgreSQL data layer.',
-        'Built AI receipt scanning that reads a photo and extracts the merchant, amount, date, category, and every line item.',
-        'Added bank-statement import, manual expense entry, category history, and monthly spending limits.',
-        'Delivered the analytics dashboard: category breakdowns, trends, and a month-ahead spending outlook.',
-        'Added an AI chat and insights over the user’s own expenses, with multi-currency support and English, Russian, and Spanish UI.',
+        'Designed and shipped Moneyahead as a full-stack product: a Next.js dashboard, API routes, and a Prisma/PostgreSQL data layer.',
+        'Built budgets: monthly and per-category limits, an AI-proposed auto-budget, and a month-end forecast.',
+        'Built AI receipt scanning that reads a photo and extracts the merchant, amount, date, category, and every line item, plus bank-statement import.',
+        'Added price tools on top of receipt data: price check, price history, and merchant comparison.',
+        'Delivered the analytics dashboard, AI chat and monthly insights, with multi-currency support and English, Russian, and Spanish UI.',
     ],
     projectLink: 'https://getspendly.click/',
 }
